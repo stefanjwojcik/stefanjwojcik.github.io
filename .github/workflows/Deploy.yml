@@ -40,6 +40,8 @@ jobs:
             using Franklin;
             Pkg.activate("."); Pkg.instantiate();
             optimize()'
+    - name: Copy static cooking site into build output
+      run: cp -r cooking __site/cooking
     - name: Build and Deploy
       uses: JamesIves/github-pages-deploy-action@releases/v3
       with:

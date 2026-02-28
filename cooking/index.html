@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant-Based Kitchen | Cooking Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:  #1A3810;
+      --green:       #2D5A1B;
+      --green-mid:   #4A7C59;
+      --green-light: #7BAE8A;
+      --orange:      #E07B39;
+      --gold:        #C8A415;
+      --cream:       #FDFBF7;
+      --gray-50:     #F9FAF7;
+      --gray-100:    #F1F3EF;
+      --gray-200:    #E2E5DF;
+      --gray-400:    #9CA3AF;
+      --gray-600:    #6B7280;
+      --gray-800:    #1F2937;
+      --text:        #1A1A1A;
+
+      --mod1: #4A7C59;
+      --mod2: #8B5E3C;
+      --mod3: #B8860B;
+      --mod4: #9B4444;
+      --mod5: #2E6B8C;
+      --mod6: #CC3333;
+      --mod7: #5C3D2E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ── Top Nav ── */
+    .top-nav {
+      background: var(--green);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+    .back-link {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+    .back-link:hover { color: #fff; }
+    .nav-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      flex: 1;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+    .nav-right {
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+      white-space: nowrap;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(140deg, var(--green-deep) 0%, var(--green) 55%, var(--green-mid) 100%);
+      color: #fff;
+      padding: 72px 24px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 25%, rgba(255,255,255,0.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 75%, rgba(200,164,21,0.12) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 7vw, 72px);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 19px);
+      color: rgba(255,255,255,0.82);
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.65);
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .pill {
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fff;
+      padding: 7px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .pill:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.5); }
+
+    /* ── Journey Bar ── */
+    .journey {
+      background: var(--green-deep);
+      padding: 20px 24px;
+      overflow-x: auto;
+    }
+    .journey-inner {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      max-width: 1000px;
+      margin: 0 auto;
+      justify-content: center;
+    }
+    .journey-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.75);
+      font-size: 12px;
+      white-space: nowrap;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .journey-step:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .journey-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .journey-arrow { color: rgba(255,255,255,0.3); font-size: 10px; padding: 0 4px; }
+
+    /* ── Main Container ── */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* ── Module Card ── */
+    .module-section {
+      margin-bottom: 20px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+      background: #fff;
+    }
+    .module-header {
+      display: flex;
+      align-items: center;
+      padding: 22px 24px;
+      gap: 18px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .module-header:hover { background: var(--gray-50); }
+    .mod-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0.12;
+      min-width: 58px;
+    }
+    .mod-bar {
+      width: 4px;
+      height: 56px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .mod-info { flex: 1 }
+    .mod-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .mod-info p { color: var(--gray-600); font-size: 13px; }
+    .mod-meta {
+      text-align: right;
+      font-size: 12px;
+      color: var(--gray-400);
+      line-height: 1.6;
+      flex-shrink: 0;
+    }
+    .mod-chevron {
+      color: var(--gray-400);
+      font-size: 18px;
+      transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+      flex-shrink: 0;
+    }
+    .mod-chevron.open { transform: rotate(180deg); }
+
+    /* ── Module Content ── */
+    .module-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1);
+      border-top: 1px solid transparent;
+    }
+    .module-body.open {
+      max-height: 9000px;
+      border-top-color: var(--gray-200);
+    }
+    .lessons-wrap { padding: 28px 24px; display: flex; flex-direction: column; gap: 36px; }
+
+    /* ── Lesson ── */
+    .lesson {
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .lesson-hdr {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .lesson-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .lesson-title { font-weight: 600; font-size: 15px; flex: 1; }
+    .lesson-dur { font-size: 12px; color: var(--gray-600); white-space: nowrap; }
+
+    .lesson-body {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+    }
+    @media (max-width: 700px) { .lesson-body { grid-template-columns: 1fr; } }
+
+    .lesson-video { background: #111; }
+    .lesson-video iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+      border: none;
+    }
+
+    .lesson-info { padding: 20px; border-left: 1px solid var(--gray-200); }
+    @media (max-width: 700px) { .lesson-info { border-left: none; border-top: 1px solid var(--gray-200); } }
+
+    .lesson-desc {
+      font-size: 13px;
+      color: var(--gray-600);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .points-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray-400);
+      margin-bottom: 8px;
+    }
+    .points { list-style: none; }
+    .points li {
+      font-size: 13px;
+      padding: 3px 0 3px 20px;
+      position: relative;
+      color: var(--text);
+    }
+    .points li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      font-size: 11px;
+      font-weight: 700;
+      top: 5px;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      background: var(--green-deep);
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 13px;
+      line-height: 2;
+    }
+    .site-footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
+    .site-footer a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a class="back-link" href="/">← Stefan Wojcik</a>
+  <span class="nav-title">Plant-Based Kitchen</span>
+  <span class="nav-right">Mediterranean &amp; Asian</span>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Plant-Based Kitchen</h1>
+    <p class="hero-sub">A structured path from knife skills to a full multi-course meal,<br>rooted in Mediterranean and Asian plant-forward traditions</p>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">7</span>
+        <span class="stat-lbl">Modules</span>
+      </div>
+      <div>
+        <span class="stat-num">28</span>
+        <span class="stat-lbl">Lessons</span>
+      </div>
+      <div>
+        <span class="stat-num">All</span>
+        <span class="stat-lbl">Skill Levels</span>
+      </div>
+    </div>
+    <div class="pills" id="pills"></div>
+  </div>
+</header>
+
+<!-- Journey bar -->
+<div class="journey">
+  <div class="journey-inner" id="journeyBar"></div>
+</div>
+
+<main class="container" id="courseContent"></main>
+
+<footer class="site-footer">
+  <div>Plant-Based Kitchen &nbsp;|&nbsp; <a href="/">Stefan Wojcik</a></div>
+  <div>Videos curated from leading plant-based cooking channels including Rainbow Plant Life, Pick Up Limes &amp; Yeung Man Cooking</div>
+</footer>
+
+<script>
+/* ─────────────────────────────────────────────
+   CURRICULUM DATA
+   Video IDs are curated from popular plant-based
+   cooking channels. Update any ID to swap a video.
+───────────────────────────────────────────── */
+const curriculum = [
+  {
+    id: 'basics',
+    num: '01',
+    color: 'var(--mod1)',
+    title: 'Kitchen Basics',
+    subtitle: 'Essential foundations every cook needs before anything else',
+    lessons: [
+      {
+        title: 'Knife Skills Fundamentals',
+        dur: '~28 min',
+        videoId: 'GnbLzC9ISUU',
+        desc: 'Master the essential cuts used across Mediterranean and Asian cooking. A sharp knife and proper technique make every recipe faster, safer, and more enjoyable.',
+        points: ['Chef\'s knife grip and control', 'Julienne, chiffonade & brunoise cuts', 'Mincing garlic, ginger & herbs', 'Board safety and efficiency']
+      },
+      {
+        title: 'Mise en Place & Kitchen Organization',
+        dur: '~20 min',
+        videoId: 'i4dhOhNZVS8',
+        desc: 'The French concept of "everything in its place" is the secret behind stress-free cooking. Learn how professional kitchens stay organized and apply it at home.',
+        points: ['Prepping ingredients before you cook', 'Reading a recipe start to finish', 'Organizing your workspace', 'Timing multiple components']
+      },
+      {
+        title: 'Understanding Heat: Temperature Control',
+        dur: '~25 min',
+        videoId: 'klNKGOlGkpY',
+        desc: 'Heat is the cook\'s most powerful tool. Understand the difference between sautéing, simmering, roasting, and steaming — and when each technique shines.',
+        points: ['Low, medium, high heat uses', 'Sautéing vs. stir-frying vs. braising', 'Oven roasting and caramelization', 'Steaming for vegetables and grains']
+      },
+      {
+        title: 'The Art of Seasoning',
+        dur: '~22 min',
+        videoId: '0-tXWnCcEPo',
+        desc: 'Great plant-based food lives or dies by seasoning. Learn to balance salt, acid, fat, and heat to create depth of flavor without any animal products.',
+        points: ['Layering salt throughout cooking', 'Using acid (lemon, vinegar, tamarind)', 'Building umami without meat', 'Tasting and adjusting as you go']
+      }
+    ]
+  },
+
+  {
+    id: 'proteins',
+    num: '02',
+    color: 'var(--mod2)',
+    title: 'Plant Proteins',
+    subtitle: 'Tofu, tempeh, legumes and more — cooking them to perfection',
+    lessons: [
+      {
+        title: 'Tofu Mastery: Press, Marinate & Cook',
+        dur: '~35 min',
+        videoId: 'kn7j_9GY2a4',
+        desc: 'Tofu is endlessly versatile when you understand its textures. From silken to extra-firm, learn how pressing, freezing, marinating, and the right cooking method unlocks its potential.',
+        points: ['Silken vs. firm vs. extra-firm tofu', 'Pressing and freezing techniques', 'Achieving crispy baked or pan-fried tofu', 'Marinades that penetrate deeply']
+      },
+      {
+        title: 'Tempeh: Fermented Protein Powerhouse',
+        dur: '~25 min',
+        videoId: 'G_gHPJGlS1o',
+        desc: 'Tempeh has a nutty, complex flavor and a satisfying bite. It absorbs marinades beautifully and works brilliantly in both Asian and Mediterranean preparations.',
+        points: ['Understanding fermentation basics', 'Steaming to reduce bitterness', 'Crumble, slice and cube techniques', 'Indonesian and Southeast Asian uses']
+      },
+      {
+        title: 'Legumes: Chickpeas, Lentils & Beans',
+        dur: '~30 min',
+        videoId: '5l8P1JEo3hs',
+        desc: 'The backbone of plant-based Mediterranean and South Asian cooking. Learn to cook dried legumes from scratch and how to make them the centerpiece of a satisfying meal.',
+        points: ['Dry vs. canned legumes — when to use each', 'Soaking and cooking dried beans', 'Lentils for soups, stews and salads', 'Chickpeas: roasted, hummus and curries']
+      },
+      {
+        title: 'Edamame, Mung Beans & Asian Plant Proteins',
+        dur: '~20 min',
+        videoId: 'Xk_UaTmSxgs',
+        desc: 'Explore the wide world of plant proteins used across East and Southeast Asian cuisines — edamame, mung beans, black beans, and more.',
+        points: ['Edamame preparation and seasoning', 'Mung bean dishes and sprouting', 'Black bean sauces and pastes', 'Incorporating into rice and noodle dishes']
+      }
+    ]
+  },
+
+  {
+    id: 'grains',
+    num: '03',
+    color: 'var(--mod3)',
+    title: 'Cooking Grains',
+    subtitle: 'Rice, quinoa, noodles and whole grains as the heart of your plate',
+    lessons: [
+      {
+        title: 'Perfect Rice — Every Time',
+        dur: '~25 min',
+        videoId: 'AbHOFVMKJvw',
+        desc: 'Rice is a cornerstone of both Mediterranean and Asian cuisines. Learn stovetop, absorption, and pilaf methods for jasmine, basmati, short-grain, and brown rice.',
+        points: ['Water ratios for each rice type', 'Stovetop absorption method', 'Resting and fluffing techniques', 'Toasting rice for pilaf-style dishes']
+      },
+      {
+        title: 'Quinoa & Ancient Grains',
+        dur: '~20 min',
+        videoId: 'weFwPDVcI38',
+        desc: 'Quinoa brings complete protein to the bowl. Learn to rinse, toast, and cook it perfectly, then explore farro, freekeh, and bulgur as Mediterranean pantry staples.',
+        points: ['Rinsing quinoa to remove saponins', 'Toasting for nuttier flavor', 'Bulgur and freekeh cooking times', 'Using ancient grains in salads and pilafs']
+      },
+      {
+        title: 'Asian Noodles: Rice, Soba & Udon',
+        dur: '~30 min',
+        videoId: 'V5Wnp6HBqoI',
+        desc: 'Noodles are the ultimate fast, satisfying plant-based meal. Navigate the world of rice noodles, soba (buckwheat), udon, and glass noodles with confidence.',
+        points: ['Soaking vs. boiling rice noodles', '100% buckwheat soba technique', 'Udon in soups and stir-fries', 'Glass noodles and vermicelli uses']
+      },
+      {
+        title: 'Farro, Freekeh & Whole Grains',
+        dur: '~22 min',
+        videoId: 'NrGPEVdaXXk',
+        desc: 'Whole grains add satisfying chew and nutrition. Farro, freekeh, millet, and barley are excellent in Mediterranean grain bowls and warming stews.',
+        points: ['Semi-pearled vs. whole farro cooking times', 'Freekeh\'s smoky flavor profile', 'Batch-cooking grains for the week', 'Pairing grains with roasted vegetables']
+      }
+    ]
+  },
+
+  {
+    id: 'sauces',
+    num: '04',
+    color: 'var(--mod4)',
+    title: 'Sauces & Condiments',
+    subtitle: 'The foundation of flavor — from tahini to miso to gochujang',
+    lessons: [
+      {
+        title: 'Mediterranean Sauces: Tahini, Romesco & Tzatziki',
+        dur: '~30 min',
+        videoId: 'ugHqOdyOrOI',
+        desc: 'These three sauces will transform your plant-based cooking. Smooth tahini sauce, smoky romesco with roasted peppers and almonds, and a dairy-free herbed tzatziki.',
+        points: ['Tahini sauce ratios and thinning', 'Romesco with almonds and smoked paprika', 'Cashew-based tzatziki variations', 'Using these as dips, dressings and marinades']
+      },
+      {
+        title: 'Asian Sauces: Teriyaki, Peanut & Gochujang',
+        dur: '~28 min',
+        videoId: 'Db6sFsAMfzk',
+        desc: 'Build a library of go-to Asian sauces you can make in minutes. These three — sweet teriyaki, rich peanut sauce, and spicy-fermented gochujang — cover endless meals.',
+        points: ['Teriyaki: tamari, mirin, sake & sugar', 'Peanut sauce for noodles and spring rolls', 'Gochujang applications and heat level', 'Storing and using sauces across the week']
+      },
+      {
+        title: 'Fresh Herb Sauces: Chimichurri & Pesto',
+        dur: '~20 min',
+        videoId: '5rNXCFnjVNo',
+        desc: 'Bright, herbaceous sauces that bring life to grains, roasted vegetables, and proteins. Chimichurri works beautifully on Mediterranean dishes; basil and pistachio pestos on pasta and bowls.',
+        points: ['Chimichurri with flat-leaf parsley', 'Dairy-free pesto with nutritional yeast', 'Pistachios, walnuts and cashews as bases', 'Blanching herbs for vibrant green color']
+      },
+      {
+        title: 'Miso, Tamari & Fermented Condiments',
+        dur: '~25 min',
+        videoId: 'b4IhNJ2abEA',
+        desc: 'Fermented condiments are umami powerhouses. Learn white vs. red miso, how to make a miso glaze, and the broader world of fermented plant-based flavor boosters.',
+        points: ['White, yellow and red miso differences', 'Miso glazes for tofu and vegetables', 'Tamari vs. soy sauce', 'Gochujang, doenjang and miso soups']
+      }
+    ]
+  },
+
+  {
+    id: 'mediterranean',
+    num: '05',
+    color: 'var(--mod5)',
+    title: 'Mediterranean Cuisine',
+    subtitle: 'Hummus, falafel, grain bowls and vegetable-forward mezze',
+    lessons: [
+      {
+        title: 'The Perfect Hummus',
+        dur: '~20 min',
+        videoId: '3GOGxhgc4-k',
+        desc: 'From-scratch hummus is worlds apart from store-bought. Learn the techniques that make it silky smooth — cooking your own chickpeas, quality tahini, and the right blend.',
+        points: ['Dried chickpeas for superior texture', 'Removing chickpea skins for smoothness', 'Ice water and tahini ratios', 'Flavor variations: roasted garlic, beet, harissa']
+      },
+      {
+        title: 'Crispy Falafel from Scratch',
+        dur: '~35 min',
+        videoId: 'SiLFSCPIGsA',
+        desc: 'Real falafel uses soaked (not cooked) chickpeas for the right texture. Master the classic patty along with baked and air-fried variations, served in pita or over a bowl.',
+        points: ['Soaking dried chickpeas (never canned)', 'Fresh herb and spice blend', 'Shaping and the right fry temperature', 'Baked and air-fryer adaptations']
+      },
+      {
+        title: 'Mediterranean Grain Bowls & Salads',
+        dur: '~25 min',
+        videoId: 'sD_RV8iqUkQ',
+        desc: 'Build balanced, colorful Mediterranean bowls with grains, roasted vegetables, legumes, fresh herbs, and tahini dressing. Includes a classic tabbouleh and a farro-chickpea salad.',
+        points: ['Tabbouleh with plenty of parsley', 'Balancing warm and cool components', 'Roasted vegetable timing and seasoning', 'Layering a composed grain bowl']
+      },
+      {
+        title: 'Roasted Vegetables & Mezze Platters',
+        dur: '~30 min',
+        videoId: '8DCsXEocovE',
+        desc: 'The mezze platter is a full meal — an array of small, vibrant dishes for sharing. Nail the art of high-heat roasting for eggplant, peppers, cauliflower, and root vegetables.',
+        points: ['High-heat caramelization techniques', 'Baba ganoush from roasted eggplant', 'Stuffed grape leaves (dolmas) basics', 'Composing a mezze spread']
+      }
+    ]
+  },
+
+  {
+    id: 'asian',
+    num: '06',
+    color: 'var(--mod6)',
+    title: 'Asian Cuisine',
+    subtitle: 'Stir-fries, curries, Japanese rice dishes and noodle soups',
+    lessons: [
+      {
+        title: 'Stir-Fry Mastery',
+        dur: '~30 min',
+        videoId: 'Wl0B5_rFGBQ',
+        desc: 'The wok is one of the most efficient cooking vessels in the world. Learn wok hei, the right heat, the order of ingredients, and how to stir-fry vegetables and tofu without steaming.',
+        points: ['Wok vs. skillet and required heat', 'Order of ingredients (aromatics first)', 'Velveting tofu and vegetables', 'Sauce ratios for stir-fry glazes']
+      },
+      {
+        title: 'Plant-Based Curries: Thai & Indian',
+        dur: '~40 min',
+        videoId: 'cXwk0xqB9nM',
+        desc: 'Aromatic Thai green and red curries, and a simple Indian dal — all fully plant-based. Build the spice and herb base from scratch for far more flavor than jarred paste alone.',
+        points: ['Thai green curry paste from scratch', 'Coconut milk vs. coconut cream', 'Indian dal: red lentil basics', 'Tempering spices in oil (tadka)']
+      },
+      {
+        title: 'Onigiri, Sushi Rolls & Japanese Rice Dishes',
+        dur: '~35 min',
+        videoId: '9L_AwnrMCrI',
+        desc: 'Short-grain Japanese rice seasoned with rice vinegar opens up a world of onigiri, maki rolls, and chirashi. No raw fish required — plant-based fillings abound.',
+        points: ['Seasoning sushi rice correctly', 'Rolling maki with a bamboo mat', 'Onigiri shaping and fillings', 'Pickled vegetables (tsukemono) basics']
+      },
+      {
+        title: 'Ramen & Noodle Soup Foundations',
+        dur: '~40 min',
+        videoId: 'YnbhEYCXsn4',
+        desc: 'A deeply satisfying plant-based ramen starts with a rich, umami-forward broth built from kombu, shiitake, miso, and aromatics. Finish with toppings for a complete bowl.',
+        points: ['Kombu and shiitake dashi base', 'Miso tare and shio tare variations', 'Noodle types and cooking times', 'Toppings: marinated tofu, jammy eggs alt, nori, scallions']
+      }
+    ]
+  },
+
+  {
+    id: 'fullmeal',
+    num: '07',
+    color: 'var(--mod7)',
+    title: 'The Full Multi-Course Meal',
+    subtitle: 'Bringing it all together — from menu planning to a finished dinner party',
+    lessons: [
+      {
+        title: 'Menu Planning & Mise en Place at Scale',
+        dur: '~22 min',
+        videoId: 'Ff8k0V8XZYM',
+        desc: 'Cooking a multi-course plant-based meal requires strategy. Learn how to plan a cohesive menu, schedule your prep over two days, and stay calm during service.',
+        points: ['Balancing flavors and textures across courses', 'Two-day prep timeline strategy', 'Components that can be made ahead', 'Kitchen flow and timing during service']
+      },
+      {
+        title: 'The Appetizer Course',
+        dur: '~30 min',
+        videoId: 'gF_GGANnlvE',
+        desc: 'Set the tone with small bites that preview your menu\'s theme. A mezze-style spread or Asian-inspired starter course creates anticipation without spoiling the appetite.',
+        points: ['Mezze spread: hummus, olives, crudités', 'Japanese-style cold starters (sunomono)', 'Spring rolls and lettuce cups', 'Timing appetizers while cooking mains']
+      },
+      {
+        title: 'The Main Event: Multi-Component Plates',
+        dur: '~45 min',
+        videoId: '7OzHiEwvUPs',
+        desc: 'Plate a stunning main course that combines a plant protein, a grain, a sauce, and seasonal vegetables — Mediterranean and Asian fusion at its finest.',
+        points: ['Composed plating vs. family style', 'Miso-glazed tofu over farro with romesco', 'Thai curry over jasmine rice with roti', 'Sauce placement and garnish technique']
+      },
+      {
+        title: 'Plant-Based Desserts to Finish',
+        dur: '~30 min',
+        videoId: 'KGSjMmMUbk0',
+        desc: 'End on a sweet note with desserts that are naturally plant-based or easily adapted. From a Middle Eastern orange-almond cake to Japanese mochi, finish the meal with intention.',
+        points: ['Olive oil citrus cake (Mediterranean)', 'Mango sticky rice (Thai classic)', 'Coconut milk panna cotta', 'Medjool date and tahini truffles']
+      }
+    ]
+  }
+];
+
+/* ─────────────────────────────────────────────
+   RENDER
+───────────────────────────────────────────── */
+function renderPills() {
+  const container = document.getElementById('pills');
+  curriculum.forEach(mod => {
+    const a = document.createElement('a');
+    a.className = 'pill';
+    a.textContent = `${mod.num}. ${mod.title}`;
+    a.href = `#${mod.id}`;
+    container.appendChild(a);
+  });
+}
+
+function renderJourney() {
+  const bar = document.getElementById('journeyBar');
+  curriculum.forEach((mod, i) => {
+    if (i > 0) {
+      const arr = document.createElement('span');
+      arr.className = 'journey-arrow';
+      arr.textContent = '›';
+      bar.appendChild(arr);
+    }
+    const a = document.createElement('a');
+    a.className = 'journey-step';
+    a.href = `#${mod.id}`;
+    const dot = document.createElement('span');
+    dot.className = 'journey-dot';
+    dot.style.background = mod.color;
+    a.appendChild(dot);
+    a.appendChild(document.createTextNode(mod.title));
+    bar.appendChild(a);
+  });
+}
+
+function renderCourse() {
+  const container = document.getElementById('courseContent');
+
+  curriculum.forEach((mod, mi) => {
+    const section = document.createElement('section');
+    section.className = 'module-section';
+    section.id = mod.id;
+
+    /* Header */
+    const hdr = document.createElement('div');
+    hdr.className = 'module-header';
+    hdr.setAttribute('role', 'button');
+    hdr.setAttribute('aria-expanded', mi === 0 ? 'true' : 'false');
+    hdr.innerHTML = `
+      <span class="mod-num" style="color:${mod.color}">${mod.num}</span>
+      <span class="mod-bar" style="background:${mod.color}"></span>
+      <div class="mod-info">
+        <h2>${mod.title}</h2>
+        <p>${mod.subtitle}</p>
+      </div>
+      <div class="mod-meta">
+        <div>${mod.lessons.length} lessons</div>
+      </div>
+      <span class="mod-chevron${mi === 0 ? ' open' : ''}">&#9660;</span>
+    `;
+
+    /* Body */
+    const body = document.createElement('div');
+    body.className = 'module-body' + (mi === 0 ? ' open' : '');
+
+    const wrap = document.createElement('div');
+    wrap.className = 'lessons-wrap';
+
+    mod.lessons.forEach((lesson, li) => {
+      const card = document.createElement('div');
+      card.className = 'lesson';
+      card.innerHTML = `
+        <div class="lesson-hdr">
+          <span class="lesson-badge" style="background:${mod.color}">${mi + 1}.${li + 1}</span>
+          <span class="lesson-title">${lesson.title}</span>
+          <span class="lesson-dur">${lesson.dur}</span>
+        </div>
+        <div class="lesson-body">
+          <div class="lesson-video">
+            <iframe
+              src="https://www.youtube.com/embed/${lesson.videoId}"
+              title="${lesson.title}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+          <div class="lesson-info">
+            <p class="lesson-desc">${lesson.desc}</p>
+            <p class="points-label">Key Takeaways</p>
+            <ul class="points">
+              ${lesson.points.map(p => `<li style="color-scheme: light">${p}<br><span style="display:none">&#9003;</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+      // Fix the points rendering — use proper li elements
+      const ul = card.querySelector('.points');
+      ul.innerHTML = '';
+      lesson.points.forEach(pt => {
+        const li = document.createElement('li');
+        li.textContent = pt;
+        li.style.setProperty('--check-color', mod.color);
+        ul.appendChild(li);
+      });
+
+      wrap.appendChild(card);
+    });
+
+    /* Style checkmarks with module color */
+    const style = document.createElement('style');
+    style.textContent = `#${mod.id} .points li::before { color: ${mod.color}; }`;
+    document.head.appendChild(style);
+
+    body.appendChild(wrap);
+    section.appendChild(hdr);
+    section.appendChild(body);
+    container.appendChild(section);
+
+    /* Toggle interaction */
+    hdr.addEventListener('click', () => {
+      const isOpen = body.classList.contains('open');
+      body.classList.toggle('open', !isOpen);
+      hdr.querySelector('.mod-chevron').classList.toggle('open', !isOpen);
+      hdr.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+}
+
+renderPills();
+renderJourney();
+renderCourse();
+</script>
+</body>
+</html>
