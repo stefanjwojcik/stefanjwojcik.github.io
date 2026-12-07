@@ -21,7 +21,7 @@ You can find my code on [GitHub](https://github.com/stefanjwojcik) and my full p
 
 - **The roots of political persuasion.** I lead the data science team at Tavern Research, where we study the roots of political persuasion in language.
 
-- **Election interference monitoring.** I built the data pipeline for a weekly survey that tracked whether Americans ran into problems voting, intimidation or election misinformation in the run-up to the 2026 midterms.
+- **Election interference monitoring.** I built the data pipeline for a weekly survey that tracked whether Americans ran into problems voting, intimidation or election misinformation in the run-up to the 2026 midterms, as a senior researcher on the Harvard Shorenstein Center's [2026 Voting Information Trends](https://shorensteincenter.org/research-initiative/2026-voting-information-trends/) project.
 
 ### Twitter Research
 
