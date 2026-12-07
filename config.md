@@ -4,7 +4,7 @@
 @def website_descr = "Stefan Wojcik's Web Site" 
 @def website_url = "https://stefanjwojcik.github.io"
 
-@def author = "Septimia Zenobia"
+@def author = "Stefan Wojcik"
 
 @def mintoclevel = 2
 
